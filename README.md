@@ -1,2 +1,2 @@
 # techqn
-website bán máy tính ở Quy Nhơn
+Nhóm 1 - Thực hành làm việc nhóm
