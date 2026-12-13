@@ -1,95 +1,84 @@
 <?php
-declare(strict_types=1);
 
-final class DoanhThuController
+require_once __DIR__ . '/../Model/Payment.php';
+
+class DoanhThuController
 {
-    public function __construct(private PDO $db)
+    private $paymentModel;
+
+    public function __construct()
     {
+        $this->paymentModel = new Payment();
     }
 
-    private function validateDateRange(string $from, string $to): void
+    // Xem báo cáo doanh thu
+    public function viewRevenueReport($fromDate, $toDate, $type = "day")
     {
-        foreach ([$from, $to] as $dateStr) {
-            $date = DateTimeImmutable::createFromFormat('!Y-m-d', $dateStr);
-            if (!$date || $date->format('Y-m-d') !== $dateStr) {
-                throw new DomainException('Định dạng ngày không hợp lệ.');
-            }
+        // Kiểm tra khoảng thời gian
+        if ($fromDate == "" || $toDate == "") {
+            return array();
         }
 
-        if ($from > $to) {
-            throw new DomainException('Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.');
-        }
-    }
-
-    public function viewRevenueReport(string $fromDate, string $toDate): array
-    {
-        $this->validateDateRange($fromDate, $toDate);
-        $rows = (new Payment($this->db))->getPaymentByDate($fromDate, $toDate, 'Đã thanh toán');
-
-        return [
-            'rows'  => $rows,
-            'total' => $this->tinhDoanhThu($rows),
-        ];
-    }
-
-    public function tinhDoanhThu(array $rows): float
-    {
-        return array_sum(array_map(fn($row) => (float)$row['paidAmount'], $rows));
-    }
-
-    public function getBaoCao(string $fromDate, string $toDate, string $categoryId = ''): array
-    {
-        $this->validateDateRange($fromDate, $toDate);
-        $orders = (new Order($this->db))->getOrderByDate($fromDate, $toDate);
-        $itemModel = new OrderItem($this->db);
-        $productModel = new Product($this->db);
-
-        $rows = [];
-        foreach ($orders as $order) {
-            foreach ($itemModel->getOrderItem($order['orderId']) as $item) {
-                $product = $productModel->getProductDetail($item['productId']);
-                if ($categoryId !== '' && ($product['categoryId'] ?? '') !== $categoryId) {
-                    continue;
-                }
-
-                $rows[] = [
-                    'orderId'  => $order['orderId'],
-                    'status'   => $order['order_status'],
-                    'product'  => $product['productName'] ?? $item['productId'],
-                    'quantity' => (int)$item['quantity'],
-                    'amount'   => (float)$item['unitPrice'] * (int)$item['quantity'],
-                ];
-            }
+        if ($fromDate > $toDate) {
+            return array();
         }
 
-        return [
-            'rows'    => $rows,
-            'summary' => $this->tinhThongKe($rows),
-        ];
+        // Chỉ lấy những đơn hàng đã thanh toán
+        $paymentStatus = "Đã thanh toán";
+
+        $payments = $this->paymentModel->getPaymentByDate(
+            $fromDate,
+            $toDate,
+            $paymentStatus
+        );
+
+        // Tính doanh thu
+        $revenueReport = $this->tinhDoanhThu($payments, $type);
+
+        return $revenueReport;
     }
 
-    public function tinhThongKe(array $rows): array
+    // Tính doanh thu
+    public function tinhDoanhThu($payments, $type)
     {
-        $summary = [];
-        $countedOrders = [];
+        $revenueReport = array();
 
-        foreach ($rows as $row) {
-            $status = $row['status'];
-            $summary[$status] ??= [
-                'orders'   => 0,
-                'quantity' => 0,
-                'amount'   => 0,
-            ];
+        foreach ($payments as $payment) {
 
-            if (!isset($countedOrders[$row['orderId']])) {
-                $summary[$status]['orders']++;
-                $countedOrders[$row['orderId']] = true;
+            $paymentDate = $payment['paymentDate'];
+            $paidAmount = $payment['paidAmount'];
+
+            // Thống kê theo tháng
+            if ($type == "month") {
+                $period = date("Y-m", strtotime($paymentDate));
             }
 
-            $summary[$status]['quantity'] += (int)$row['quantity'];
-            $summary[$status]['amount'] += $row['amount'];
+            // Thống kê theo năm
+            elseif ($type == "year") {
+                $period = date("Y", strtotime($paymentDate));
+            }
+
+            // Thống kê theo ngày
+            else {
+                $period = date("Y-m-d", strtotime($paymentDate));
+            }
+
+            // Khởi tạo dữ liệu thống kê
+            if (!isset($revenueReport[$period])) {
+                $revenueReport[$period] = array(
+                    'period' => $period,
+                    'totalOrders' => 0,
+                    'revenue' => 0
+                );
+            }
+
+            // Đếm số đơn hàng đã thanh toán
+            $revenueReport[$period]['totalOrders']++;
+
+            // Cộng số tiền vào doanh thu
+            $revenueReport[$period]['revenue'] += $paidAmount;
         }
 
-        return $summary;
+        return $revenueReport;
     }
 }
