@@ -1,82 +1,80 @@
 <?php
-declare(strict_types=1);
 
-final class HoaDonController
+require_once __DIR__ . '/../Model/Order.php';
+require_once __DIR__ . '/../Model/OrderItem.php';
+require_once __DIR__ . '/../Model/Payment.php';
+
+class HoaDonController
 {
-    public function __construct(private PDO $db)
+    private $orderModel;
+    private $orderItemModel;
+    private $paymentModel;
+
+    public function __construct()
     {
+        $this->orderModel = new Order();
+        $this->orderItemModel = new OrderItem();
+        $this->paymentModel = new Payment();
     }
 
-    public function getListOrder(): array
+    // Tra cứu đơn hàng
+    public function searchOrder($orderId)
     {
-        Auth::requirePermission($this->db, 'accounting');
-        return (new Order($this->db))->getOrder();
+        $orderId = trim($orderId);
+
+        $orders = $this->orderModel->getOrder($orderId);
+
+        return $orders;
     }
 
-    public function searchOrder(string $orderId): ?array
+    // Xem thông tin thanh toán
+    public function viewPaymentInfo($orderId)
     {
-        Auth::requirePermission($this->db, 'accounting');
-        $order = (new Order($this->db))->getOrderDetail($orderId);
+        $order = $this->orderModel->getOrderDetail($orderId);
+
+        return $order;
+    }
+
+    // Cập nhật trạng thái thanh toán
+    public function updatePaymentStatus($orderId, $paymentStatus)
+    {
+        if ($orderId == "") {
+            return false;
+        }
+
+        if ($paymentStatus != "Đã thanh toán" &&
+            $paymentStatus != "Chưa thanh toán") {
+            return false;
+        }
+
+        $result = $this->paymentModel->putPaymentStatus(
+            $orderId,
+            $paymentStatus
+        );
+
+        return $result;
+    }
+
+    // Xem chi tiết hóa đơn
+    public function viewHoaDonDetail($orderId)
+    {
+        // Lấy thông tin đơn hàng
+        $order = $this->orderModel->getOrderDetail($orderId);
+
         if (!$order) {
-            return null;
+            return array(
+                'order' => $order,
+                'items' => array()
+            );
         }
 
-        return [
-            'order'   => $order,
-            'payment' => (new Payment($this->db))->getPayment($orderId),
-        ];
-    }
+        // Lấy danh sách sản phẩm trong đơn hàng
+        $items = $this->orderItemModel->getOrderItem($orderId);
 
-    public function viewHoaDonDetail(string $orderId): array
-    {
-        $record = $this->searchOrder($orderId);
-        if (!$record) {
-            throw new DomainException('Không tìm thấy đơn hàng.');
-        }
-
-        $record['customer'] = (new Customer($this->db))->getCustomerById((int)$record['order']['customerId']);
-        $record['items'] = (new OrderItem($this->db))->getOrderItem($orderId);
-
-        $productModel = new Product($this->db);
-        foreach ($record['items'] as &$item) {
-            $product = $productModel->getProductDetail($item['productId']);
-            $item['productName'] = $product['productName'] ?? $item['productId'];
-        }
-        unset($item);
-
-        return $record;
-    }
-
-    public function xuLyCapNhatThanhToan(string $orderId, string $paymentStatus): void
-    {
-        Auth::requirePermission($this->db, 'accounting');
-
-        if (!in_array($paymentStatus, ['Đã thanh toán', 'Chưa thanh toán'], true)) {
-            throw new DomainException('Trạng thái thanh toán không hợp lệ.');
-        }
-
-        $this->db->beginTransaction();
-        try {
-            $order = (new Order($this->db))->lockOrder($orderId);
-            if (
-                !$order
-                || $order['order_status'] === 'Đã hủy'
-                || ($order['order_status'] === 'Đã giao hàng' && $paymentStatus !== 'Đã thanh toán')
-                || ($paymentStatus === 'Đã thanh toán' && $order['order_status'] !== 'Đã giao hàng')
-            ) {
-                throw new DomainException('Đơn COD chỉ ghi nhận đã thanh toán khi giao hàng thành công.');
-            }
-
-            $paymentModel = new Payment($this->db);
-            if (!$paymentModel->getPayment($orderId)) {
-                $paymentModel->createPayment($orderId, 'COD');
-            }
-            $paymentModel->putPaymentStatus($orderId, $paymentStatus);
-
-            $this->db->commit();
-        } catch (Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
+        // Trả về thông tin chi tiết hóa đơn
+        return array(
+            'order' => $order,
+            'items' => $items
+        );
     }
 }
