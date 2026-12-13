@@ -1,32 +1,31 @@
 <?php
-declare(strict_types=1);
 
-final class DoanhThuUI
+require_once __DIR__ . '/../Controller/DoanhThuController.php';
+
+class DoanhThuUI
 {
-    public function __construct(private PDO $db)
+    private $doanhThuController;
+
+    public function __construct()
     {
+        $this->doanhThuController = new DoanhThuController();
     }
 
-    public function selectBaoCaoDoanhThu(): void
+    // Chọn chức năng xem báo cáo doanh thu
+    public function selectBaoCaoDoanhThu()
     {
-        Auth::requirePermission($this->db, 'accounting');
-        $from = (string)($_GET['from'] ?? date('Y-m-01'));
-        $to   = (string)($_GET['to'] ?? date('Y-m-d'));
-        $error = '';
-        $report = null;
-
-        try {
-            $report = $this->xemBaoCao($from, $to);
-        } catch (DomainException $e) {
-            $error = $e->getMessage();
-        }
-
-        $screen = 'revenue';
-        require __DIR__ . '/../Views/management1112.php';
+        header("Location: DoanhThu.php");
+        exit();
     }
 
-    public function xemBaoCao(string $fromDate, string $toDate): array
+    // Xem báo cáo doanh thu
+   public function xemBaoCao($fromDate, $toDate, $type = "day")
     {
-        return (new DoanhThuController($this->db))->viewRevenueReport($fromDate, $toDate);
+    $revenueReport = $this->doanhThuController->viewRevenueReport(
+        $fromDate,
+        $toDate,
+        $type
+    );
+    return $revenueReport;
     }
 }
