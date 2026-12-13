@@ -1,0 +1,583 @@
+/* ==============================
+   1. GIAO DIỆN CHUNG
+   ============================== */
+
+body {
+    margin: 0;
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.detail-page {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.detail-page * {
+    box-sizing: border-box;
+}
+
+.detail-page a {
+    text-decoration: none;
+}
+
+.detail-crumb {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.detail-crumb a {
+    color: #1758c7;
+}
+
+.detail-crumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   2. KHUNG NỘI DUNG
+   ============================== */
+
+.detail-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.detail-card h2 {
+    font-size: 23px;
+    color: #222;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.detail-notice {
+    background-color: #edf5ff;
+    border: 1px solid #b8d5ff;
+    color: #1758c7;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   3. CHI TIẾT SẢN PHẨM
+   ============================== */
+
+.detail-hero {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Khung ảnh sản phẩm */
+
+.detail-photo {
+    width: 45%;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.detail-photo img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+}
+
+/* Thông tin sản phẩm */
+
+.detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-brand {
+    display: inline-block;
+    background-color: #edf4ff;
+    color: #1758c7;
+    padding: 7px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.detail-info h1 {
+    font-size: 27px;
+    line-height: 1.4;
+    color: #222;
+    margin: 15px 0;
+}
+
+.detail-info p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.detail-price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #d70018;
+}
+
+.detail-description {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.detail-stars {
+    color: #f5a623;
+    font-size: 19px;
+}
+
+
+/* ==============================
+   4. THÊM GIỎ HÀNG VÀ MUA NGAY
+   ============================== */
+
+.detail-purchase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.detail-purchase label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.detail-purchase input[type="number"] {
+    width: 80px;
+    height: 40px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.detail-primary {
+    background-color: #1758c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.detail-primary:hover {
+    background-color: #10449e;
+}
+
+.detail-purchase button {
+    flex: 1;
+    min-height: 45px;
+}
+
+.detail-purchase button[type="button"] {
+    background-color: #d70018;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.detail-purchase button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   5. BẢNG THÔNG SỐ KỸ THUẬT
+   ============================== */
+
+.detail-spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.detail-spec th,
+.detail-spec td {
+    border: 1px solid #e0e0e0;
+    padding: 15px 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.detail-spec th {
+    width: 30%;
+    background-color: #f1f5f9;
+    color: #333;
+    font-weight: bold;
+}
+
+.detail-spec td {
+    width: 70%;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.detail-spec tr:nth-child(even) td {
+    background-color: #fafafa;
+}
+
+.detail-spec tr:hover td {
+    background-color: #edf5ff;
+}
+
+
+/* ==============================
+   6. TỔNG HỢP ĐÁNH GIÁ
+   ============================== */
+
+.detail-summary {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 25px;
+    background-color: #fafbfc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Điểm trung bình */
+
+.detail-score {
+    width: 30%;
+    text-align: center;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    font-size: 20px;
+}
+
+.detail-score strong {
+    font-size: 48px;
+    color: #f5a623;
+}
+
+.detail-score .detail-stars {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.detail-score p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Thống kê từng mức sao */
+
+.detail-bars {
+    flex: 1;
+}
+
+.detail-bars > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.detail-bars span:first-child {
+    width: 40px;
+    color: #f5a623;
+    font-weight: bold;
+}
+
+.detail-bars span:last-child {
+    width: 90px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Thanh phần trăm đánh giá */
+
+.detail-bars progress {
+    flex: 1;
+    min-width: 0;
+    height: 10px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    background-color: #e5e7eb;
+}
+
+.detail-bars progress::-webkit-progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 10px;
+}
+
+.detail-bars progress::-webkit-progress-value {
+    background-color: #f5a623;
+    border-radius: 10px;
+}
+
+.detail-bars progress::-moz-progress-bar {
+    background-color: #f5a623;
+    border-radius: 10px;
+}
+
+
+/* ==============================
+   7. FORM VIẾT ĐÁNH GIÁ
+   ============================== */
+
+.detail-reviewform {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.detail-reviewform h3 {
+    margin-top: 0;
+}
+
+/* Chọn số sao */
+
+.detail-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.detail-rating input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.detail-rating label {
+    font-size: 35px;
+    color: #d1d5db;
+    cursor: pointer;
+}
+
+/* Đổi màu khi chọn hoặc di chuột vào sao */
+
+.detail-rating input:checked ~ label,
+.detail-rating label:hover,
+.detail-rating label:hover ~ label {
+    color: #f5a623;
+}
+
+.detail-rating input:focus-visible + label {
+    outline: 2px solid #1758c7;
+}
+
+/* Ô nhập nội dung đánh giá */
+
+.detail-reviewform textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+.detail-reviewform textarea:focus {
+    outline: none;
+    border-color: #1758c7;
+}
+
+.detail-muted {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   8. DANH SÁCH ĐÁNH GIÁ
+   ============================== */
+
+.detail-review {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-review:last-child {
+    border-bottom: none;
+}
+
+/* Avatar người đánh giá */
+
+.detail-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #e8eef7;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Nội dung đánh giá */
+
+.detail-reviewbody {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-reviewbody strong {
+    font-size: 16px;
+    color: #222;
+}
+
+.detail-reviewbody .detail-stars {
+    font-size: 18px;
+    margin-top: 6px;
+}
+
+.detail-reviewbody p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #444;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Nút xóa đánh giá nhỏ */
+
+.detail-delete {
+    background: none;
+    border: none;
+    color: #d70018;
+    font-size: 12px;
+    padding: 3px 0;
+    cursor: pointer;
+}
+
+.detail-delete:hover {
+    text-decoration: underline;
+    color: #a50012;
+}
+
+
+/* ==============================
+   9. RESPONSIVE ĐIỆN THOẠI
+   ============================== */
+
+@media screen and (max-width: 768px) {
+
+    .detail-page {
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    .detail-card {
+        padding: 15px;
+    }
+
+    .detail-hero {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .detail-photo {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .detail-photo img {
+        height: 250px;
+    }
+
+    .detail-info {
+        width: 100%;
+    }
+
+    .detail-info h1 {
+        font-size: 22px;
+    }
+
+    .detail-price {
+        font-size: 27px;
+    }
+
+    .detail-summary {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .detail-score {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .detail-bars {
+        width: 100%;
+    }
+
+    .detail-spec th,
+    .detail-spec td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .detail-spec th {
+        width: 40%;
+    }
+
+    .detail-reviewform {
+        padding: 15px;
+    }
+
+    .detail-purchase button {
+        width: 100%;
+        flex: auto;
+    }
+}
