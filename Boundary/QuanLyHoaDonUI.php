@@ -1,34 +1,63 @@
 <?php
-declare(strict_types=1);
 
-final class QuanLyHoaDonUI
+require_once __DIR__ . '/../Controller/HoaDonController.php';
+
+class QuanLyHoaDonUI
 {
-    public function __construct(private PDO $db)
+    private $hoaDonController;
+
+    public function __construct()
     {
+        $this->hoaDonController = new HoaDonController();
     }
 
-    public function selectTraCuuDonHang(): void
+    // Chọn chức năng tra cứu đơn hàng
+    public function selectTraCuuDonHang()
     {
-        Auth::requirePermission($this->db, 'accounting');
-        $controller = new HoaDonController($this->db);
-        $error = '';
-        $id = (string)($_GET['id'] ?? '');
-        $invoice = null;
+        header("Location: QuanLyHoaDon.php");
+        exit();
+    }
 
-        try {
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                Auth::verify();
-                $controller->xuLyCapNhatThanhToan($id, (string)($_POST['status'] ?? ''));
-            }
-            if ($id !== '') {
-                $invoice = $controller->viewHoaDonDetail($id);
-            }
-        } catch (DomainException $e) {
-            $error = $e->getMessage();
-        }
+    // Tra cứu đơn hàng
+    public function traCuuDonHang($orderId)
+    {
+        $orders = $this->hoaDonController->searchOrder($orderId);
 
-        $orders = $controller->getListOrder();
-        $screen = 'invoice';
-        require __DIR__ . '/../Views/management910.php';
+        return $orders;
+    }
+
+    // Chọn đơn hàng
+    public function selectDonHang($orderId)
+    {
+        $order = $this->hoaDonController->viewHoaDonDetail($orderId);
+
+        return $order;
+    }
+
+    // Chọn đơn hàng để xem thông tin thanh toán
+    public function selectOrder($orderId)
+    {
+        $payment = $this->hoaDonController->viewPaymentInfo($orderId);
+
+        return $payment;
+    }
+
+    // Xác nhận cập nhật trạng thái thanh toán
+    public function xacNhanCapNhat($orderId, $paymentStatus)
+    {
+        $result = $this->hoaDonController->updatePaymentStatus(
+            $orderId,
+            $paymentStatus
+        );
+
+        return $result;
+    }
+
+    // Chọn xem chi tiết hóa đơn
+    public function selectHoaDon($orderId)
+    {
+        $orderDetail = $this->hoaDonController->viewHoaDonDetail($orderId);
+
+        return $orderDetail;
     }
 }
