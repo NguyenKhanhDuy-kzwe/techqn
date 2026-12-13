@@ -1,166 +1,94 @@
 <?php
-declare(strict_types=1);
 
-final class SanPhamController
+require_once __DIR__ . '/../Model/Product.php';
+require_once __DIR__ . '/../Model/Specification.php';
+require_once __DIR__ . '/../Model/Review.php';
+
+class SanPhamController
 {
-    public const SPECS = [
-        'LaptopSpec'    => ['cpu', 'ram', 'storage', 'graphicsCard', 'display', 'webcam', 'bluetooth', 'battery', 'weight', 'operatingSystem'],
-        'PCSpec'        => ['cpu', 'coreCount', 'threadCount', 'cpuSpeed', 'gpu', 'ram', 'ramType', 'storage', 'chipset'],
-        'KeyboardSpec'  => ['keyboardType', 'connectionType', 'connectionRange', 'keyCount', 'compatibleOS', 'compatibleProducts', 'connectionPort'],
-        'HeadphoneSpec' => ['headphoneType', 'usageTime', 'weight', 'compatibleDevices', 'chargingPort'],
-    ];
+    private $productModel;
+    private $specificationModel;
 
-    public function __construct(private PDO $db)
+    public function __construct()
     {
+        $this->productModel = new Product();
+        $this->specificationModel = new Specification();
+        $this->reviewModel = new Review();
     }
 
-    public function hienThiListProduct(): array
+    // Hiển thị danh sách sản phẩm
+    public function hienThiListProduct()
     {
-        return (new Product($this->db))->getProduct();
+        try
+        {
+            return $this->productModel->getProduct();
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+            return false;
+        }
     }
 
-    public function hienThiProductDetail(string $productId): ?array
+    // Tìm kiếm sản phẩm
+    public function searchProduct($keyword)
     {
-        return (new Product($this->db))->getProductDetail($productId);
+        try
+        {
+            return $this->productModel->getSearchProduct($keyword);
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+            return false;
+        }
     }
 
-    public function filterProduct(array $filters, string $keyword = ''): array
+    // Lọc sản phẩm
+    public function filterProduct($filters)
     {
-        return (new Product($this->db))->getFilterProduct($filters, $keyword);
+        try
+        {
+            return $this->productModel->getFilterProduct($filters);
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+            return false;
+        }
     }
 
-    public function searchProduct(string $keyword): array
+    // Hiển thị chi tiết sản phẩm và thông số kỹ thuật
+    public function hienThiProductDetail($productId)
     {
-        return (new Product($this->db))->getSearchProduct($keyword);
-    }
+        try
+        {
+            // Lấy thông tin sản phẩm
+            $product = $this->productModel->getProductDetail($productId);
 
-    public function getCategories(): array
-    {
-        return (new Category($this->db))->getCategory();
-    }
-
-    public function getSpecs(string $productId): array
-    {
-        foreach (['LaptopSpec', 'PCSpec', 'HeadphoneSpec', 'KeyboardSpec'] as $specClass) {
-            $row = (new $specClass($this->db))->{'get' . $specClass}($productId);
-            if ($row) {
-                unset($row['productId']);
-                return $row;
+            // Kiểm tra sản phẩm có tồn tại không
+            if (!$product)
+            {
+                return null;
             }
+
+            // Lấy danh sách thông số kỹ thuật của sản phẩm
+            $specification = $this->specificationModel->getSpecification($productId);
+
+            $reviews = $this->reviewModel->getReviewByProduct($productId);
+
+            // Trả về toàn bộ thông tin chi tiết sản phẩm
+            return [
+                'product' => $product,
+                'specification' => $specification,
+                'reviews' => $reviews
+            ];
         }
-        return [];
-    }
-
-    private function validate(array $data): array
-    {
-        foreach (['productName', 'categoryId', 'brand', 'description'] as $key) {
-            $data[$key] = trim((string)($data[$key] ?? ''));
-        }
-
-        $validCategories = array_column($this->getCategories(), 'categoryId');
-
-        if (
-            $data['productName'] === ''
-            || strlen($data['productName']) > 400
-            || strlen($data['brand']) > 200
-            || !in_array($data['categoryId'], $validCategories, true)
-            || !preg_match('/^\d{1,15}(\.\d{1,2})?$/D', (string)($data['price'] ?? ''))
-            || !preg_match('/^\d{1,9}$/D', (string)($data['stockQuantity'] ?? ''))
-        ) {
-            throw new DomainException('Dữ liệu sản phẩm không hợp lệ.');
-        }
-
-        $data['status'] = (int)$data['stockQuantity'] > 0 ? 'Còn Hàng' : 'Hết Hàng';
-        return $data;
-    }
-
-    private function saveSpec(string $productId, array $spec): void
-    {
-        $type = (string)($spec['type'] ?? '');
-        if (!isset(self::SPECS[$type])) {
-            throw new DomainException('Vui lòng chọn loại thông số kỹ thuật.');
-        }
-
-        $data = [];
-        foreach (self::SPECS[$type] as $field) {
-            $value = trim((string)($spec[$field] ?? ''));
-            if (strlen($value) > 100) {
-                throw new DomainException('Giá trị thông số kỹ thuật quá dài.');
-            }
-            $data[$field] = $value;
-        }
-
-        foreach (self::SPECS as $specClass => $fields) {
-            if ($specClass !== $type) {
-                $stmt = $this->db->prepare("DELETE FROM `$specClass` WHERE productId = ?");
-                $stmt->execute([$productId]);
-            }
-        }
-
-        $model = new $type($this->db);
-        if ($model->{'get' . $type}($productId)) {
-            $model->{'put' . $type}($productId, $data);
-        } else {
-            $model->{'create' . $type}($productId, $data);
-        }
-    }
-
-    public function xuLyThemSanPham(array $productData, array $specData): string
-    {
-        Auth::requirePermission($this->db, 'catalog');
-        $validated = $this->validate($productData);
-
-        $this->db->beginTransaction();
-        try {
-            $productId = (new Product($this->db))->createProduct($validated);
-            $this->saveSpec($productId, $specData);
-            $this->db->commit();
-            return $productId;
-        } catch (Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
-    }
-
-    public function xuLyCapNhatSanPham(string $productId, array $productData, array $specData): void
-    {
-        Auth::requirePermission($this->db, 'catalog');
-        $validated = $this->validate($productData);
-
-        $this->db->beginTransaction();
-        try {
-            $productModel = new Product($this->db);
-            if (!$productModel->lockProduct($productId)) {
-                throw new DomainException('Không tìm thấy sản phẩm.');
-            }
-            $productModel->putProduct($productId, $validated);
-            $this->saveSpec($productId, $specData);
-            $this->db->commit();
-        } catch (Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
-    }
-
-    public function xuLyXoaSanPham(string $productId): bool
-    {
-        Auth::requirePermission($this->db, 'catalog');
-
-        $this->db->beginTransaction();
-        try {
-            $productModel = new Product($this->db);
-            if (!$productModel->lockProduct($productId)) {
-                throw new DomainException('Không tìm thấy sản phẩm.');
-            }
-            if ((new OrderItem($this->db))->getOrderItemByProduct($productId)) {
-                throw new DomainException('Sản phẩm đã phát sinh giao dịch, không thể xóa.');
-            }
-            $result = $productModel->deleteProduct($productId);
-            $this->db->commit();
-            return $result;
-        } catch (Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+            return false;
         }
     }
 }
+?>
