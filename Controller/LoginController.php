@@ -1,40 +1,193 @@
 <?php
 
-class LoginController {
+require_once __DIR__ . '/../Model/Account.php';
+require_once __DIR__ . '/../Model/Customer.php';
+require_once __DIR__ . '/../Model/Employee.php';
 
-    private $db;
+class LoginController
+{
+    private $account;
+    private $customer;
+    private $employee;
 
-    public function __construct($db) {
-        $this->db = $db;
+    public function __construct()
+    {
+        $this->account = new Account();
+        $this->customer = new Customer();
+        $this->employee = new Employee();
     }
 
-    public function checkLogin($username, $password) {
+    // Kiểm tra thông tin đăng nhập
+    public function checkLogin($username, $password)
+    {
+        try
+        {
+            $username = trim($username);
 
-        $username = trim($username);
-        $account = new Account($this->db);
-        $user = $account->getAccount($username);
+            // Lấy thông tin tài khoản
+            $account = $this->account->getAccount($username);
 
-        if ($user == false) {
-            return false;
+            // Kiểm tra tài khoản tồn tại
+            if (!$account)
+            {
+                return false;
+            }
+
+            // Kiểm tra tài khoản có bị khóa không
+            if (!$account['status'])
+            {
+                return false;
+            }
+
+            // Kiểm tra mật khẩu
+            if (!password_verify($password, $account['password']))
+            {
+                return false;
+            }
+
+            $accountId = $account['accountId'];
+            $role = $account['role'];
+
+            $profile = [];
+            $typeEmployee = "";
+
+            // Khách hàng
+            if ($role == "KHACHHANG")
+            {
+                $profile = $this->customer->getCustomer($accountId);
+
+                if (!$profile)
+                {
+                    return false;
+                }
+            }
+
+            // Nhân viên
+            elseif ($role == "NHANVIEN")
+            {
+                $profile = $this->employee->getEmployee($accountId);
+
+                if (!$profile)
+                {
+                    return false;
+                }
+
+                $typeEmployee = trim($profile['typeEmployee']);
+
+                // Kiểm tra loại nhân viên
+                if ($typeEmployee != "Bán hàng" &&
+                    $typeEmployee != "Quản lý sản phẩm" &&
+                    $typeEmployee != "Kế toán")
+                {
+                    return false;
+                }
+            }
+
+            // Kiểm tra vai trò còn lại có phải Admin không
+            elseif ($role != "ADMIN")
+            {
+                return false;
+            }
+
+            // Tạo phiên đăng nhập
+            $this->createSession(
+                $accountId,
+                $role,
+                $profile,
+                $typeEmployee
+            );
+
+            return true;
         }
 
-        $matkhauDung = password_verify($password, $user['password']);
-        if ($matkhauDung == false) {
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+
             return false;
         }
-
-        $this->createSession($user['accountId'], $user['role']);
-        return true;
     }
 
-    private function createSession($accountId, $role) {
+    // Tạo session sau khi đăng nhập thành công
+    private function createSession(
+        $accountId,
+        $role,
+        $profile,
+        $typeEmployee
+    )
+    {
+        // Đổi mã session để chống Session Fixation
+        session_regenerate_id(true);
 
+        // Xóa dữ liệu phiên đăng nhập cũ
+        $_SESSION = [];
+
+        // Lưu thông tin tài khoản
         $_SESSION['accountId'] = $accountId;
         $_SESSION['role'] = $role;
+        $_SESSION['typeEmployee'] = $typeEmployee;
+
+        // Lưu mã khách hàng
+        if (isset($profile['customerId']))
+        {
+            $_SESSION['customerId'] = $profile['customerId'];
+        }
+
+        // Lưu mã nhân viên
+        if (isset($profile['employeeId']))
+        {
+            $_SESSION['employeeId'] = $profile['employeeId'];
+        }
+
+        // Lưu họ tên
+        if (isset($profile['lastName']) &&
+            isset($profile['firstName']))
+        {
+            $_SESSION['name'] = $profile['lastName']
+                              . " "
+                              . $profile['firstName'];
+        }
+        else
+        {
+            $_SESSION['name'] = "Admin";
+        }
+
+        // Lưu ảnh đại diện
+        if (!empty($profile['avatar']))
+        {
+            $_SESSION['avatar'] = $profile['avatar'];
+        }
+        else
+        {
+            $_SESSION['avatar'] = "Public/icons/user.svg";
+        }
     }
 
-    public function logout() {
-    $_SESSION = [];
-    session_destroy();
-}
+    // Đăng xuất khỏi hệ thống
+    public function logout()
+    {
+        // Xóa toàn bộ dữ liệu session
+        $_SESSION = [];
+
+        // Xóa cookie session
+        if (ini_get("session.use_cookies"))
+        {
+            $params = session_get_cookie_params();
+
+            setcookie(
+                session_name(),
+                "",
+                time() - 3600,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        // Hủy phiên đăng nhập
+        session_destroy();
+
+        return true;
+    }
 }
