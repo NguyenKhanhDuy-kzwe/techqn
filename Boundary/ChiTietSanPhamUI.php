@@ -1,83 +1,80 @@
 <?php
-declare(strict_types=1);
 
-final class ChiTietSanPhamUI
+require_once __DIR__ . '/../Controller/SanPhamController.php';
+require_once __DIR__ . '/../Controller/GioHangController.php';
+require_once __DIR__ . '/../Controller/DanhGiaController.php';
+
+class ChiTietSanPhamUI
 {
-    public function __construct(private PDO $db)
+    private $sanPhamController;
+    private $gioHangController;
+    private $danhGiaController;
+    private $reviewId;
+
+    public function __construct()
     {
+        $this->sanPhamController = new SanPhamController();
+        $this->gioHangController = new GioHangController();
+        $this->danhGiaController = new DanhGiaController();
     }
 
-    public function selectProductDetail(string $productId): void
+    // Xem chi tiết sản phẩm
+    public function selectProductDetail($productId)
     {
-        $controller = new SanPhamController($this->db);
-        $user = Auth::current($this->db);
-
-        $product = $controller->hienThiProductDetail($productId);
-        if (!$product) {
-            http_response_code(404);
-            echo 'Không tìm thấy sản phẩm';
-            return;
-        }
-
-        $specs = $controller->getSpecs($productId);
-        $error = '';
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            Auth::verify();
-            $action = (string)($_POST['action'] ?? '');
-
-            try {
-                if ($action === 'review') {
-                    (new DanhGiaController($this->db))->addReview(
-                        $productId,
-                        (string)($_POST['comment'] ?? ''),
-                        (int)($_POST['rating'] ?? 0)
-                    );
-                    Auth::redirect('detail&id=' . urlencode($productId));
-                }
-
-                if ($action === 'deleteReview') {
-                    (new DanhGiaController($this->db))->xuLyXoaDanhGia((int)($_POST['reviewId'] ?? 0));
-                    Auth::redirect('detail&id=' . urlencode($productId));
-                }
-
-                if (in_array($action, ['buy', 'cart'], true) && !$user) {
-                    $_SESSION['notice'] = 'Vui lòng đăng nhập tài khoản khách hàng để mua hàng hoặc thêm vào giỏ.';
-                    Auth::redirect('login');
-                }
-
-                if ($action === 'buy') {
-                    $account = Auth::requirePermission($this->db, 'customer');
-                    $qty = (int)($_POST['quantity'] ?? 0);
-                    if ($qty < 1 || $qty > (int)$product['stockQuantity']) {
-                        throw new DomainException('Số lượng không hợp lệ hoặc vượt quá tồn kho.');
-                    }
-                    $_SESSION['directBuy'] = [
-                        'accountId' => (int)$account['accountId'],
-                        'productId' => $productId,
-                        'quantity'  => $qty,
-                    ];
-                    Auth::redirect('checkout&mode=buy');
-                }
-
-                $this->selectAddToCart($productId, (int)($_POST['quantity'] ?? 0));
-                Auth::redirect('cart');
-            } catch (DomainException $e) {
-                $error = $e->getMessage();
-            }
-        }
-
-        $reviews = (new Review($this->db))->getReviewByProduct($productId);
-        $cid = ($user['permission'] ?? '') === 'customer'
-            ? (int)((new Customer($this->db))->getCustomer((int)$user['accountId'])['customerId'] ?? 0)
-            : 0;
-
-        $screen = 'detail';
-        require __DIR__ . '/../Views/shop.php';
+        return $this->sanPhamController->hienThiProductDetail($productId);
     }
 
-    public function selectAddToCart(string $productId, int $quantity): void
+    // Thêm sản phẩm vào giỏ hàng
+    public function selectAddToCart($productId, $quantity)
     {
-        (new GioHangController($this->db))->addToCart($productId, $quantity);
+        return $this->gioHangController->addToCart($productId, $quantity);
+    }
+
+    // Kiểm tra đăng nhập để hiển thị form đánh giá
+    public function selectDanhGia()
+    {
+        if (isset($_SESSION['customerId'], $_SESSION['role'])
+            && $_SESSION['role'] == 'KHACHHANG')
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    // Gửi đánh giá sản phẩm
+    public function danhGia($productId, $comment, $rating)
+    {
+        return $this->danhGiaController->addReview($productId, $comment, $rating);
+    }
+
+    // Chọn đánh giá cần xóa
+    public function selectXoaDanhGia($reviewId)
+    {
+        $this->reviewId = $reviewId;
+    }
+
+    // Xác nhận xóa đánh giá
+    public function confirmXoa()
+    {
+        if ($this->reviewId == null)
+        {
+            return "Chưa chọn đánh giá cần xóa.";
+        }
+
+        $result = $this->danhGiaController->xuLyXoaDanhGia($this->reviewId);
+
+        $this->reviewId = null;
+
+        return $result;
+    }
+
+    // Hủy xóa đánh giá
+    public function huyXoa()
+    {
+        $this->reviewId = null;
+
+        return true;
     }
 }
+?>
