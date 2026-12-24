@@ -1,0 +1,135 @@
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px 5%;
+    background-color: #242027;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Chia đều 4 cột */
+.bottom-left,
+.bottom-mid,
+.bottom-right,
+.bottom-social {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Tiêu đề */
+.bottom h3 {
+    color: #ff2a85;
+    margin-bottom: 15px;
+}
+
+/* Nội dung */
+.bottom p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+/* Liên kết */
+.bottom a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.bottom a:hover {
+    color: #ff2a85;
+}
+
+.social-list {
+    display: flex;
+    gap: 20px;
+}
+
+.social-list > div {
+    flex: 1;
+}
+
+/* Căn chỉnh icon và tên mạng xã hội */
+.bottom-social a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bottom-mid p img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.bottom-right a img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+/* Kích thước icon */
+.bottom-social a img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Icon thông tin liên hệ */
+.bottom-mid p img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Footer theo tông đen và hồng của giao diện giỏ hàng */
+.bottom {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 38px max(24px, calc((100vw - 1160px) / 2));
+    border-top: 4px solid #ff2e93;
+    background: #171319;
+    color: #d5cbd4;
+}
+
+.bottom h3 {
+    margin: 0 0 14px;
+    color: #ff80ba;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.bottom p,
+.bottom a { color: #c5b9c3; font-size: 12px; line-height: 1.7; }
+.bottom a { transition: color .16s ease; }
+.bottom a:hover { color: #ff80ba; }
+.bottom-mid p,
+.bottom-right a,
+.bottom-social a { display: flex; align-items: center; gap: 9px; }
+.bottom-social a { margin: 10px 0; }
+.bottom-mid p img,
+.bottom-right a img,
+.bottom-social a img { flex: 0 0 auto; width: 18px; height: 18px; opacity: .86; }
+
+@media (max-width: 850px) {
+    .bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+
+@media (max-width: 520px) {
+    .bottom { grid-template-columns: 1fr; gap: 16px; padding: 28px 20px; }
+    .social-list { gap: 14px; }
+}
+
+/* Icon hỗ trợ khách hàng */
+.bottom-right a img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}

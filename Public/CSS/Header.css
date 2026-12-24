@@ -1,0 +1,346 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+/* header-header*/
+.header-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 5%;
+
+    background-color: #242027;
+}
+
+.header-header a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-header a:hover {
+    color: #ff4b9a;
+}
+
+
+/* header-mid*/
+
+.header-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+    padding: 20px 5%;
+
+    background-color: #861848;
+}
+
+/* Logo */
+
+.header-mid > a:first-child {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Logo TechQN chuyển màu hồng sang trắng */
+.header-mid .logo {
+    background: linear-gradient(to right, #e60073, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Thanh tìm kiếm */
+
+.search {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    max-width: 450px;
+
+    border: 2px solid #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+}
+
+.search button {
+    padding: 12px 18px;
+
+    border: none;
+    background-color: #ffffff;
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+.search button:hover {
+    background-color: #c91e6c;
+}
+
+/* Icon các chức năng */
+.header-mid .header-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Kích thước icon */
+.header-mid .header-link img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+	object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Hiệu ứng hover */
+.header-mid .header-link:hover {
+    color: #e72c83;
+}
+
+
+/*header-bottom*/
+
+.header-bottom {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    padding: 14px 5%;
+
+    background-color: #861848;
+}
+
+.header-bottom a {
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-bottom a:hover {
+    color: #242027;
+}
+
+
+/*logo*/
+
+.header-mid .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #e72c83;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+
+    flex-shrink: 0;
+}
+
+.header-mid .logo img {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+}
+
+
+/*icon search */
+
+.search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/*icon menu bên dưới*/
+
+.header-bottom a img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+	
+	filter: brightness(0) invert(1);
+}
+
+/* Đồng bộ header với giao diện giỏ hàng */
+:root {
+    --techqn-pink: #ff2e93;
+    --techqn-pink-deep: #e6007e;
+    --techqn-pink-soft: #ffe3f0;
+    --techqn-blush: #fff5fa;
+    --techqn-black: #171319;
+    --techqn-muted: #a2939d;
+}
+
+.header {
+    background: var(--techqn-black);
+    box-shadow: 0 8px 24px rgb(38 15 29 / 12%);
+}
+
+.header-header {
+    min-height: 34px;
+    padding: 7px max(24px, calc((100vw - 1160px) / 2));
+    background: #100e12;
+}
+
+.header-header a {
+    color: #c8c0ca;
+    font-size: 12px;
+    transition: color .18s ease;
+}
+
+.header-header a:hover { color: #ff9ccb; }
+
+.header-mid {
+    min-height: 78px;
+    padding: 14px max(24px, calc((100vw - 1160px) / 2));
+    gap: 22px;
+    background: var(--techqn-black);
+}
+
+.header-mid > a:first-child,
+.header-mid .logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 850;
+    letter-spacing: -1.3px;
+}
+
+.header-mid > a:first-child::first-letter,
+.header-mid .logo::first-letter { color: var(--techqn-pink); }
+
+.search {
+    max-width: 430px;
+    border: 1px solid #51414b;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.search:focus-within {
+    border-color: var(--techqn-pink);
+    box-shadow: 0 0 0 3px rgb(255 46 147 / 15%);
+}
+
+.search input { padding: 11px 13px; }
+
+.search button {
+    min-width: 46px;
+    padding: 10px 13px;
+    background: var(--techqn-pink);
+}
+
+.search button:hover { background: var(--techqn-pink-deep); }
+.search button img { filter: brightness(0) invert(1); }
+
+.header-mid .header-link {
+    color: #f5edf2;
+    font-size: 12px;
+    transition: color .18s ease;
+}
+
+.header-mid .header-link:hover { color: #ff80ba; }
+
+.header-mid .cart-count {
+    display: inline-grid;
+    min-width: 19px;
+    height: 19px;
+    place-items: center;
+    padding: 0 5px;
+    border: 1px solid rgb(255 46 147 / 45%);
+    border-radius: 999px;
+    background: #ff2e93;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.header-bottom {
+    min-height: 46px;
+    padding: 0 max(24px, calc((100vw - 1160px) / 2));
+    gap: 30px;
+    border-top: 1px solid #302731;
+    background: #211a23;
+}
+
+.header-bottom a {
+    position: relative;
+    min-height: 46px;
+    color: #e5dce4;
+    font-size: 13px;
+    transition: color .18s ease;
+}
+
+.header-bottom a:hover { color: #ff80ba; }
+.header-bottom a:hover img { filter: invert(68%) sepia(45%) saturate(1200%) hue-rotate(286deg) brightness(103%); }
+
+@media (max-width: 760px) {
+    .header { position: relative; }
+    .header-mid { flex-wrap: wrap; gap: 12px 16px; padding: 14px 20px; }
+    .header-mid > a:first-child { order: 0; }
+    .header-mid .search { order: 2; flex: 1 0 100%; max-width: none; }
+    .header-mid .header-link { font-size: 0; gap: 0; }
+    .header-mid .header-link img { width: 21px; height: 21px; }
+    .header-bottom { padding: 0 20px; gap: 24px; }
+    .header-header { padding-inline: 20px; }
+}
+
+@media (max-width: 420px) {
+    .header-header { gap: 12px; }
+    .header-header a { font-size: 10px; }
+    .header-mid { padding-inline: 16px; }
+    .header-bottom { padding-inline: 16px; }
+}
+
+
+
+.header-mid .header-link .header-avatar { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid #ff2e93; filter: none; }
+
+/* Khi rê chuột vào logo */
+.header-mid .logo:hover {
+    background: none;
+    -webkit-text-fill-color: #e60073;
+    color: #e60073;
+    transition: all 1s ease;
+}

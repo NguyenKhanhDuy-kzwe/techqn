@@ -1,0 +1,413 @@
+
+/* =====================================
+   GIAO DIỆN CHUNG
+===================================== */
+
+.home {
+    width: min(1160px, calc(100% - 48px));
+    margin: 32px auto 64px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #171319;
+}
+
+.home h2 {
+    color: #171319;
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+
+/* =====================================
+   BANNER GIỚI THIỆU
+===================================== */
+
+.home-banner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+
+    min-height: 300px;
+    margin-top: 25px;
+
+    background: linear-gradient(120deg, #171319, #382033);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.banner-content {
+    flex: 1;
+    padding: 40px 20px 40px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    z-index: 2;
+}
+
+.banner-content h1 {
+    color: #ff2e93;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.banner-content h2 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.banner-content p {
+    color: #f5eaf0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.banner-image {
+    flex: 1.15;
+    min-width: 0;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.banner-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+
+    object-fit: cover;
+    object-position: center;
+
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 35%);
+    mask-image: linear-gradient(to right, transparent 0%, black 35%);
+}
+
+.banner-button {
+    display: inline-block;
+
+    padding: 11px 23px;
+    margin-top: 15px;
+
+    background: #ff2e93;
+    color: #ffffff;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    box-shadow: 0 5px 12px rgb(255 46 147 / 16%);
+    transition: 0.2s;
+}
+
+.banner-button:hover {
+    background: #e6007e;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   DANH MỤC SẢN PHẨM
+===================================== */
+
+.home-category {
+    margin: 45px 0;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-item {
+    padding: 25px 15px;
+
+    background: #ffffff;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+
+    text-align: center;
+    text-decoration: none;
+    color: #30232d;
+
+    box-shadow: 0 5px 18px rgb(72 22 49 / 4%);
+    transition: 0.2s;
+}
+
+.category-item:hover {
+    border-color: #ff9ccb;
+    box-shadow: 0 10px 24px rgb(255 46 147 / 10%);
+    transform: translateY(-3px);
+    color: #d90072;
+}
+
+.category-item img {
+    display: block;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.category-item h3 {
+    margin: 0 0 9px;
+    font-size: 15px;
+}
+
+.category-item p {
+    margin: 0;
+    color: #766875;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   SẢN PHẨM NỔI BẬT
+===================================== */
+
+.home-products {
+    margin: 45px 0;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.product-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 340px;
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+
+    box-shadow: 0 5px 18px rgb(72 22 49 / 4%);
+    transition: 0.2s;
+}
+
+.product-item:hover {
+    transform: translateY(-3px);
+    border-color: #ff9ccb;
+    box-shadow: 0 12px 26px rgb(255 46 147 / 11%);
+}
+
+
+/* Hình ảnh sản phẩm */
+
+.product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+    flex: 0 0 180px;
+
+    margin-bottom: 10px;
+
+    overflow: hidden;
+    border: 1px solid #fae8f0;
+    border-radius: 8px;
+
+    background: linear-gradient(145deg, #ffffff, #fff2f8);
+}
+
+.product-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    box-sizing: border-box;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Tên sản phẩm */
+
+.product-item h3 {
+    min-height: 44px;
+    margin: 10px 0 4px;
+
+    color: #27202a;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+
+/* Giá sản phẩm */
+
+.product-price {
+    margin: 8px 0 14px;
+
+    color: #d90072;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* Nút xem sản phẩm */
+
+.product-item a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: auto;
+    padding: 10px;
+
+    background: #ff2e93;
+    color: #ffffff;
+
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    box-shadow: 0 5px 12px rgb(255 46 147 / 16%);
+    transition: 0.2s;
+}
+
+.product-item a:hover {
+    background: #e6007e;
+}
+
+
+/* =====================================
+   BANNER KHUYẾN MÃI
+===================================== */
+
+.home-promotion {
+    padding: 35px;
+    margin: 45px 0;
+
+    background: #ffffff;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+
+    text-align: center;
+    box-shadow: 0 6px 20px rgb(72 22 49 / 4%);
+}
+
+.home-promotion h2 {
+    margin-bottom: 12px;
+    color: #d90072;
+}
+
+.home-promotion p {
+    color: #766875;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.home-promotion a {
+    display: inline-block;
+
+    padding: 11px 23px;
+    margin-top: 10px;
+
+    background: #ff2e93;
+    color: #ffffff;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    transition: 0.2s;
+}
+
+.home-promotion a:hover {
+    background: #e6007e;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .category-list,
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-content {
+        padding: 30px;
+    }
+
+    .banner-content h1 {
+        font-size: 25px;
+    }
+
+    .banner-content h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .home {
+        width: calc(100% - 32px);
+        margin-top: 22px;
+    }
+
+    .home-banner {
+        flex-direction: column;
+    }
+
+    .banner-content {
+        padding: 30px 24px;
+    }
+
+    .banner-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .banner-image img {
+        max-height: 200px;
+        object-position: center;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .category-list,
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .product-item {
+        min-height: 0;
+    }
+
+    .home-promotion {
+        padding: 25px 15px;
+    }
+}
+
+.home-products .product-item { cursor: pointer; }

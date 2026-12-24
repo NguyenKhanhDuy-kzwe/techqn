@@ -1,0 +1,641 @@
+
+/* Trang sản phẩm */
+.products-page {
+    width: 90%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+.page-title {
+    color: #242027;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* Bố cục chính */
+.products-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+
+/* Bộ lọc bên trái */
+.filter {
+    width: 230px;
+    min-width: 230px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.filter h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #242027;
+}
+
+.filter-group {
+    margin-bottom: 18px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    outline: none;
+}
+
+.filter-group select:focus {
+    border-color: #e72c83;
+}
+
+
+/* Nút bộ lọc */
+.filter button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e72c83;
+    color: #ffffff;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.filter button:hover {
+    background-color: #c91e6c;
+}
+
+.filter .reset-button {
+    background-color: #242027;
+}
+
+.filter .reset-button:hover {
+    background-color: #4a424e;
+}
+
+
+/* Khu vực sản phẩm */
+.product-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Thanh tìm kiếm */
+.product-search {
+    margin-bottom: 20px;
+}
+
+.product-search label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none;
+}
+.search-form input:focus {
+    border-color: #e72c83;
+}
+
+.search-form button {
+    width: 180px;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e72c83;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #c91e6c;
+}
+
+
+/* Danh sách sản phẩm */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Từng sản phẩm */
+.product-item {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: 0.2s;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.product-item a{
+	text-decoration: none;
+}
+
+.product-item:hover {
+    border-color: #e72c83;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Hình ảnh sản phẩm */
+.product-image {
+    width: 100%;
+    height: 170px;
+    margin-bottom: 10px;
+    background-color: #eeeeee;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Tên sản phẩm */
+.product-item h3 {
+    font-size: 15px;
+    color: #242027;
+    margin: 8px 0;
+
+    height: 40px;
+    line-height: 20px;
+    overflow: hidden;
+}
+
+
+/* Giá sản phẩm */
+.product-price {
+    color: #e72c83;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 0 12px;
+}
+
+
+/* Hai nút chức năng */
+.product-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.product-buttons button {
+    flex: 1;
+    padding: 9px 5px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e72c83;
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.product-buttons button:hover {
+    background-color: #242027;
+}
+
+
+/* Không tìm thấy sản phẩm */
+.no-result {
+    text-align: center;
+    padding: 30px;
+    color: #777777;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .products-container {
+        flex-direction: column;
+    }
+
+    .filter {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .product-content {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+}
+
+
+/* Phân trang */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    min-width: 38px;
+    padding: 10px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #242027;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.pagination a:hover {
+    background-color: #e72c83;
+    color: #ffffff;
+    border-color: #e72c83;
+}
+
+.pagination a.active {
+    background-color: #e72c83;
+    color: #ffffff;
+    border-color: #e72c83;
+    font-weight: bold;
+}
+
+/* Nút Start và End khi không thể sử dụng */
+.pagination a.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
+}
+
+.filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* Lọc theo khoảng giá */
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.price-inputs input {
+    width: 50%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 6px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+}
+
+.price-inputs input:focus {
+    border-color: #e72c83;
+}
+
+.price-inputs span {
+    color: #777777;
+}
+
+
+/* Thanh sắp xếp sản phẩm */
+.product-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.product-toolbar label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #242027;
+}
+
+.product-toolbar select {
+    padding: 10px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    outline: none;
+    cursor: pointer;
+}
+
+.product-toolbar select:focus {
+    border-color: #e72c83;
+}
+
+
+/* Responsive cho thanh sắp xếp */
+@media (max-width: 450px) {
+
+    .product-toolbar {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .product-toolbar select {
+        flex: 1;
+        min-width: 0;
+    }
+
+}
+
+/* Banner trang sản phẩm */
+.product-banner {
+    width: 100%;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.product-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Bảng màu và thẻ sản phẩm theo giao diện giỏ hàng */
+body {
+    background: #fff5fa;
+    color: #171319;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.products-page {
+    width: min(1160px, calc(100% - 48px));
+    margin: 32px auto 64px;
+}
+
+/* Banner trang sản phẩm */
+.product-banner {
+    width: 100%;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.product-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.products-container { gap: 22px; }
+
+.filter {
+    position: sticky;
+    top: 18px;
+    width: 250px;
+    min-width: 250px;
+    padding: 22px;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgb(72 22 49 / 6%);
+}
+
+.filter h3 {
+    margin-bottom: 20px;
+    color: #171319;
+    font-size: 17px;
+    letter-spacing: -.3px;
+}
+
+.filter-group label,
+.product-search label,
+.product-toolbar label {
+    color: #554651;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.filter-group label img { filter: invert(38%) sepia(94%) saturate(1550%) hue-rotate(294deg) brightness(101%); }
+
+.filter-group select,
+.price-inputs input,
+.product-toolbar select,
+.search-form input {
+    min-height: 42px;
+    border: 1px solid #edcbdc;
+    border-radius: 7px;
+    background: #fff;
+    color: #30232d;
+    font: 13px 'Segoe UI', Arial, sans-serif;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.filter-group select:focus,
+.price-inputs input:focus,
+.product-toolbar select:focus,
+.search-form input:focus {
+    border-color: #ff2e93;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(255 46 147 / 13%);
+}
+
+.filter button,
+.search-form button,
+.product-buttons button {
+    min-height: 40px;
+    border-radius: 7px;
+    background: #ff2e93;
+    box-shadow: 0 5px 12px rgb(255 46 147 / 16%);
+    font-size: 12px;
+    font-weight: 750;
+    transition: background .16s ease, transform .16s ease;
+}
+
+.filter button:hover,
+.search-form button:hover,
+.product-buttons button:hover { transform: translateY(-1px); background: #e6007e; }
+.filter .reset-button { border: 1px solid #e8dce4; background: #fff; box-shadow: none; color: #665762; }
+.filter .reset-button:hover { border-color: #ff9ccb; background: #fff0f7; color: #bb176b; }
+
+.product-search {
+    margin-bottom: 18px;
+    padding: 17px;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgb(72 22 49 / 4%);
+}
+
+.search-form { gap: 10px; }
+.search-form button { width: 132px; border: 0; color: #fff; }
+.product-toolbar { margin: 18px 0; }
+.product-toolbar select { min-width: 190px; padding: 0 12px; }
+
+.product-list { gap: 16px; }
+
+.product-item {
+    min-height: 350px;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid #f1dce7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgb(72 22 49 / 4%);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-3px);
+    border-color: #ff9ccb;
+    box-shadow: 0 12px 26px rgb(255 46 147 / 11%);
+}
+
+/* Hình ảnh sản phẩm */
+.product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+    flex: 0 0 180px;
+
+    margin-bottom: 10px;
+    overflow: hidden;
+
+    border: 1px solid #fae8f0;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #fff, #fff2f8);
+}
+
+.product-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    padding: 0;
+    box-sizing: border-box;
+
+    object-fit: contain;
+    object-position: center;
+}
+.product-item h3 { height: auto; min-height: 44px; margin: 12px 0 4px; color: #27202a; font-size: 14px; line-height: 1.55; }
+.product-price { margin: 8px 0 14px; color: #d90072; font-size: 17px; }
+/* Hai nút chức năng */
+.product-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Hai form nằm cạnh nhau */
+.product-buttons form {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Nút bên trong form */
+.product-buttons button {
+    width: 100%;
+    padding: 9px 6px;
+    border: 0;
+    color: #fff;
+}
+.product-buttons .buy-now { background: #171319; box-shadow: none; }
+.product-buttons .buy-now:hover { background: #3b2b39; }
+
+.pagination { gap: 7px; }
+.pagination a { border-color: #f1dce7; border-radius: 7px; color: #665762; }
+.pagination a:hover,
+.pagination a.active { border-color: #ff2e93; background: #ff2e93; color: #fff; }
+.pagination a.disabled { background: #fff; color: #b9aab4; }
+.no-result { border: 1px solid #f1dce7; border-radius: 10px; background: #fff; }
+
+@media (max-width: 760px) {
+    .products-page { width: calc(100% - 32px); margin-top: 22px; }
+    .filter { position: static; width: 100%; min-width: 0; }
+    .products-container { gap: 16px; }
+}
+
+@media (max-width: 480px) {
+    .product-banner { min-height: 110px; }
+    .product-banner img { width: 80px; height: 80px; }
+    .product-search { padding: 14px; }
+    .search-form button { width: 100%; }
+    .product-item { min-height: 0; padding: 10px; }
+    .product-image { height: 135px; }
+    .product-buttons { flex-direction: column; }
+}
