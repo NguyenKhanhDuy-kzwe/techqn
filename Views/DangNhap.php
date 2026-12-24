@@ -158,7 +158,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST")
                            name="password"
                            placeholder="Nhập mật khẩu"
                            required>
-                    <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+                    <i class="fa-regular fa-eye toggle-password"
+                       onclick="var el=document.getElementById('password'); el.type=el.type==='password'?'text':'password'; this.classList.toggle('fa-eye'); this.classList.toggle('fa-eye-slash');"></i>
                 </div>
 
                 <button type="submit">
@@ -173,19 +174,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST")
         </section>
 
     </main>
-
-    <script>
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('password');
-        if (togglePassword && passwordInput) {
-            togglePassword.addEventListener('click', () => {
-                const isPassword = passwordInput.type === 'password';
-                passwordInput.type = isPassword ? 'text' : 'password';
-                togglePassword.classList.toggle('fa-eye');
-                togglePassword.classList.toggle('fa-eye-slash');
-            });
-        }
-    </script>
 
 </body>
 
