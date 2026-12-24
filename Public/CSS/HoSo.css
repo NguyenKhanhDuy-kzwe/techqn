@@ -1,0 +1,23 @@
+body { margin: 0; font-family: Arial,sans-serif; background:#f8f5f7; color:#242027; }
+.profile-page { max-width:1050px; width:90%; margin:35px auto; min-height:55vh; }
+.profile-card { background:white; border:1px solid #e8e0e6; border-radius:10px; padding:25px; margin:20px 0; }
+.profile-identity { display:flex; gap:20px; align-items:center; margin-bottom:20px; }
+.profile-identity img { width:74px; height:74px; object-fit:cover; border-radius:50%; background:#ffe3f0; }
+.profile-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin-bottom:18px; }
+.profile-fields label { display:grid; gap:7px; font-weight:bold; }
+.profile-fields input { border:1px solid #d9cfd7; padding:11px; border-radius:6px; font:inherit; min-width:0; }
+.profile-btn { padding:11px 18px; border:0; border-radius:6px; color:white; background:#b32268; font-weight:bold; cursor:pointer; }
+.profile-btn.secondary { color:#861848; background:#f8e7f0; }
+.profile-error,.profile-success { padding:12px; border-radius:6px; }
+.profile-error { background:#ffeded; color:#a52436; }.profile-success { background:#e7f6ec; color:#236a39; }
+.profile-table { overflow:auto; }.profile-table table { width:100%; border-collapse:collapse; }.profile-table th,.profile-table td { padding:12px; border-bottom:1px solid #eee; text-align:left; }.profile-table th { background:#fff0f6; }.profile-table a {color:#a51c60;}
+@media(max-width:600px) { .profile-fields { grid-template-columns:1fr; } }
+
+.order-history a { text-decoration: none; }
+.profile-btn.logout { background: #dc2626; color: white; }
+
+/* Các thao tác tài khoản */
+.profile-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:18px; }
+.profile-actions form { margin:0; }
+.profile-actions .profile-btn { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; height:40px; font: bold 14px Arial,sans-serif; text-decoration:none; }
+.profile-actions .profile-btn:hover { filter:brightness(.9); }
