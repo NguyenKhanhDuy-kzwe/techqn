@@ -200,7 +200,7 @@ body {
     min-height: 45px;
 }
 
-.detail-purchase button[type="button"] {
+.detail-purchase button[value="buyNow"] {
     background-color: #d70018;
     color: white;
     border: none;
