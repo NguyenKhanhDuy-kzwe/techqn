@@ -1,1 +1,72 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #242027; background: #f7f5f7; font-size: 14px; }
+a { text-decoration: none; color: #ad185e; }
+.qt-layout { display: flex; min-height: 100vh; }
+.qt-sidebar { background: #242027; color: #fff; width: 240px; flex-shrink: 0; padding: 28px 17px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+.qt-logo { font-size: 29px; font-weight: bold; color: white; padding: 0 12px; letter-spacing: -1px; }
+.qt-logo span { color: #ff2a85; }
+.qt-role { color: #c4b7c0; font-size: 12px; padding: 0 12px 22px; border-bottom: 1px solid #463943; margin-bottom: 20px; }
+.qt-sidebar nav { display: grid; gap: 6px; }
+.qt-sidebar nav a { display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 7px; color: #eee5eb; font-size: 13px; }
+.qt-sidebar nav a.active { color: #fff; background: #a51c60; font-weight: bold; }
+.qt-sidebar nav a:hover { background: #51414c; }
+.qt-sidebar nav img { width: 19px; height: 19px; filter: brightness(0) invert(1); }
+.qt-sidebar-bottom { margin-top: auto; border-top: 1px solid #463943; padding: 18px 12px 0; display: grid; gap: 14px; }
+.qt-sidebar-bottom a, .qt-sidebar-bottom button { color: #eee5eb; background: none; border: 0; font-size: 13px; padding: 0; text-align: left; cursor: pointer; }
+.qt-main { flex: 1; min-width: 0; }
+.qt-header { background: #fff; padding: 22px 32px; border-bottom: 1px solid #e8e2e7; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.qt-breadcrumb { color: #887c85; font-size: 12px; }
+.qt-header h1 { font-size: 25px; margin: 6px 0 0; }
+.qt-profile { display: flex; align-items: center; gap: 12px; }
+.qt-profile img { background: #ffe3f0; padding: 9px; border-radius: 50%; width: 42px; height: 42px; }
+.qt-profile small { color: #736772; display: block; margin-top: 3px; font-size: 12px; }
+.qt-content { padding: 27px 32px; max-width: 1600px; margin: auto; }
+.qt-card { border: 1px solid #e6dfe5; border-radius: 10px; background: #fff; padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 7px #24202706; }
+.qt-card h2, .qt-card h3 { margin: 0 0 18px; }
+.qt-card h2 { font-size: 18px; }
+.qt-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 16px; margin-bottom: 20px; }
+.qt-tile { padding: 22px; display: flex; flex-direction: column; background: white; border: 1px solid #e6dfe5; border-radius: 10px; color: #242027; gap: 13px; }
+.qt-tile img { width: 30px; height: 30px; }
+.qt-tile:hover { border-color: #ff2a85; }
+.qt-metric { font-weight: bold; font-size: 29px; color: #a51c60; }
+.qt-toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 18px; }
+.qt-toolbar > label { min-width: 140px; }
+.qt-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.qt-form label, .qt-toolbar label { display: grid; gap: 6px; font-weight: 600; font-size: 13px; }
+.qt-form .wide { grid-column: 1/-1; }
+input, select, textarea { border: 1px solid #d9cfd7; border-radius: 6px; padding: 10px 12px; background: #fff; color: #242027; font: inherit; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #ffabd0; border-color: #ff2a85; }
+textarea { resize: vertical; }
+.qt-btn, button.qt-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 15px; border: 0; border-radius: 6px; background: #b32268; color: #fff; font: inherit; font-weight: bold; cursor: pointer; white-space: nowrap; }
+.qt-btn:hover { background: #861848; }
+.qt-btn.secondary { background: #f3eaf0; color: #861848; }
+.qt-btn.danger { background: #fff0f1; color: #b42335; }
+.qt-btn.small { padding: 7px 10px; font-size: 12px; }
+.qt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qt-actions form { margin: 0; }
+.qt-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #f8f3f6; color: #62535e; font-weight: bold; white-space: nowrap; }
+th, td { padding: 13px 11px; border-bottom: 1px solid #ece5ea; text-align: left; vertical-align: middle; }
+tbody tr:hover { background: #fffafd; }
+.qt-product { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.qt-product img { width: 54px; height: 54px; object-fit: contain; border: 1px solid #eee; border-radius: 6px; }
+.qt-status { padding: 5px 9px; border-radius: 20px; font-size: 12px; background: #f3e5ed; color: #861848; display: inline-block; white-space: nowrap; }
+.qt-notice { padding: 13px 16px; border-radius: 7px; }
+.qt-notice.success { background: #eaf8ef; color: #236a39; }
+.qt-notice.error { background: #fff0f0; color: #aa2836; }
+.qt-empty { padding: 25px; text-align: center; color: #80727c; }
+.qt-muted { color: #80727c; line-height: 1.5; }
+.qt-detail { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 16px; margin-bottom: 20px; }
+.qt-detail div { padding: 12px; background: #faf7f9; border-radius: 6px; line-height: 1.6; }
+.qt-detail small { display: block; color: #80727c; }
+.qt-spec-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin: 7px 0; }
+.qt-print { border: 1px solid #d9cfd7; padding: 25px; }
+@media (max-width: 900px) { .qt-layout { flex-direction: column; } .qt-sidebar { width: 100%; height: auto; position: relative; padding: 18px; } .qt-sidebar nav { display: flex; flex-wrap: wrap; } .qt-sidebar nav a { padding: 9px; } .qt-sidebar-bottom { display: flex; margin-top: 12px; } .qt-role { padding-bottom: 8px; margin-bottom: 8px; } .qt-header,.qt-content { padding: 18px; } }
+@media (max-width: 560px) { .qt-header { flex-direction: column; align-items: flex-start; } .qt-form { grid-template-columns: 1fr; } .qt-spec-row { grid-template-columns: 1fr; } .qt-card { padding: 15px; } }
+@media print { .qt-sidebar,.qt-header,.qt-toolbar,.qt-actions,.qt-btn { display:none !important; } .qt-content { padding: 0; } .qt-card { box-shadow: none; } }
 
+/* Nút đổi mật khẩu trong khung tài khoản */
+.qt-account-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+.qt-card .qt-account-heading h2 { margin:0; }
+.qt-account-heading .qt-btn { text-decoration:none; }
