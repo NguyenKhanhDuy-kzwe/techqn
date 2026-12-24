@@ -20,9 +20,9 @@ class Customer
     }
 
     // Lấy thông tin khách hàng theo accountId
-    public function getCustomer($accountId)
+    public function getCustomerByAccountId($accountId)
     {
-        $sql = "SELECT * FROM Customer WHERE accountId = ?";
+        $sql = "SELECT * FROM customer WHERE accountId = ?";
 
         $stmt = $this->conn->prepare($sql);
 
@@ -39,7 +39,7 @@ class Customer
     public function createCustomer($id, $firstName, $lastName,
                                    $birthDate, $email, $phone, $address)
     {
-        $sql = "INSERT INTO Customer
+        $sql = "INSERT INTO customer
                 (accountId, firstName, lastName, birthDate,
                  email, phone, address)
                 VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -51,4 +51,24 @@ class Customer
 
         return $stmt->execute();
     }
+
+    public function getCustomer($customerId)
+    {
+        $sql = "SELECT * FROM customer WHERE customerId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $customerId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
+    }
+
+    public function putCustomer($customerId, $firstName, $lastName, $birthDate, $email, $phone, $address)
+    {
+        $sql = "UPDATE customer SET firstName = ?, lastName = ?, birthDate = ?, email = ?, phone = ?, address = ? WHERE customerId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssssssi", $firstName, $lastName, $birthDate, $email, $phone, $address, $customerId);
+        return $stmt->execute();
+    }
+
+
 }
