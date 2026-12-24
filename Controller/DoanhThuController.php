@@ -19,7 +19,7 @@ class DoanhThuController
             return array();
         }
 
-        if ($fromDate > $toDate) {
+        if ($fromDate > $toDate || !in_array($type, ["day", "month", "year"], true)) {
             return array();
         }
 
