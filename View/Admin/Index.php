@@ -13,7 +13,7 @@ require __DIR__ . '/../QuanTri/Layout.php';
 <section class="qt-card">
     <div class="qt-account-heading">
         <h2>Thông tin tài khoản</h2>
-        <button type="button" class="qt-btn" onclick="openPwModal()">Đổi mật khẩu</button>
+        <a class="qt-btn" href="<?= qEscape($base . 'View/DoiMatKhau.php') ?>">Đổi mật khẩu</a>
     </div>
 <div class="qt-detail">
 <div><small>Họ tên</small><strong><?= qEscape($staff['name'] ?? '') ?></strong>
