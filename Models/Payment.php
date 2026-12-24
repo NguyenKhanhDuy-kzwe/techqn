@@ -1,37 +1,59 @@
 <?php
-declare(strict_types=1);
 
-final class Payment extends Entity
+require_once __DIR__ . '/../Config/Database.php';
+
+class Payment
 {
-    public function getPayment(string $orderId): ?array
+    private $conn;
+
+    public function __construct($conn = null)
     {
-        return $this->one('SELECT * FROM Payment WHERE orderId = ?', [$orderId]);
+        if ($conn === null)
+        {
+            $database = new Database();
+            $conn = $database->connect();
+        }
+        $this->conn = $conn;
     }
 
-    public function createPayment(string $orderId, string $paymentMethod): string
+    public function getPayment($orderId)
     {
-        $id = $this->id();
-        $this->run('INSERT INTO Payment (paymentId, orderId, paymentMethod) VALUES (?, ?, ?)', [$id, $orderId, $paymentMethod]);
-        return $id;
+        $sql = "SELECT * FROM payment WHERE orderId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $orderId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
     }
 
-    public function putPaymentStatus(string $orderId, string $paymentStatus): bool
+    public function createPayment($orderId)
     {
-        $sql = "UPDATE Payment p
-                JOIN `Order` o ON p.orderId = o.orderId
-                SET p.paymentStatus = ?,
-                    p.paidAmount = CASE WHEN ? = 'Đã thanh toán' THEN o.totalPayment ELSE 0 END,
-                    p.paymentDate = CASE WHEN ? = 'Đã thanh toán' THEN COALESCE(p.paymentDate, NOW()) ELSE NULL END
-                WHERE p.orderId = ?";
-
-        return $this->run($sql, [$paymentStatus, $paymentStatus, $paymentStatus, $orderId])->rowCount() > 0;
+        $sql = "INSERT INTO payment (orderId, paymentMethod, paidAmount, paymentStatus) VALUES (?, 'COD', 0, 'Chưa thanh toán')";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $orderId);
+        return $stmt->execute();
     }
 
-    public function getPaymentByDate(string $fromDate, string $toDate, string $paymentStatus): array
+    public function putPaymentStatus($orderId, $paymentStatus)
     {
-        return $this->all(
-            'SELECT * FROM Payment WHERE paymentDate >= ? AND paymentDate < DATE_ADD(?, INTERVAL 1 DAY) AND paymentStatus = ?',
-            [$fromDate, $toDate, $paymentStatus]
-        );
+        $sql = "UPDATE payment p JOIN `order` o ON o.orderId = p.orderId
+                SET p.paidAmount = IF(? = 'Đã thanh toán', o.totalPayment, 0),
+                    p.paymentDate = IF(? = 'Đã thanh toán', COALESCE(p.paymentDate, NOW()), NULL),
+                    p.paymentStatus = ?
+                WHERE p.orderId = ? AND o.order_status <> 'Đã hủy'";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssi", $paymentStatus, $paymentStatus, $paymentStatus, $orderId);
+        return $stmt->execute();
     }
+
+    public function getPaymentByDate($fromDate, $toDate, $paymentStatus)
+    {
+        $sql = "SELECT * FROM payment WHERE paymentDate >= ? AND paymentDate < DATE_ADD(?, INTERVAL 1 DAY) AND paymentStatus = ? ORDER BY paymentDate";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sss", $fromDate, $toDate, $paymentStatus);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
 }

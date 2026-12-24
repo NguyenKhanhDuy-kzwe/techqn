@@ -6,10 +6,15 @@ class Order
 {
     private $conn;
 
-    public function __construct()
+    public function __construct($conn = null)
     {
-        $db = new Database();
-        $this->conn = $db->connect();
+        if ($conn === null)
+        {
+            $db = new Database();
+            $conn = $db->connect();
+        }
+
+        $this->conn = $conn;
     }
 
     // 1. Tạo đơn hàng
@@ -117,5 +122,22 @@ class Order
 
         return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     }
+
+    public function assignEmployee($orderId, $employeeId)
+    {
+        $sql = "UPDATE `order` SET employeeId = ? WHERE orderId = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $employeeId, $orderId);
+        return $stmt->execute();
+    }
+
+    public function lockOrder($orderId)
+    {
+        $sql = "SELECT * FROM `order` WHERE orderId = ? FOR UPDATE";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $orderId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
+    }
 }
-?>
