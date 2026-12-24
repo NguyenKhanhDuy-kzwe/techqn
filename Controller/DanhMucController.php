@@ -14,24 +14,29 @@ class DanhMucController
         $this->productModel = new Product();
     }
 
-    // Kiểm tra tên danh mục (tối đa 100 ký tự)
-    private function isValidName($categoryName)
+    public function getCategories()
     {
-        return $categoryName !== '' && mb_strlen($categoryName, 'UTF-8') <= 100;
+        return $this->categoryModel->getCategory();
     }
 
-    // Thêm danh mục
+    public function getCategoryDetail($categoryId)
+    {
+        return $this->categoryModel->getCategoryDetail($categoryId);
+    }
+
     public function xuLyThemDanhMuc($categoryName)
     {
+        $categoryName = trim($categoryName);
+        if ($categoryName == "" || mb_strlen($categoryName) > 100)
+        {
+            return false;
+        }
         try
         {
-            $categoryName = trim((string) $categoryName);
-
-            if (!$this->isValidName($categoryName))
+            if ($this->categoryModel->findCategoryName($categoryName))
             {
                 return false;
             }
-
             return $this->categoryModel->createCategory($categoryName);
         }
         catch (mysqli_sql_exception $e)
@@ -41,18 +46,19 @@ class DanhMucController
         }
     }
 
-    // Cập nhật danh mục
     public function xuLyCapNhatDanhMuc($categoryId, $categoryName)
     {
+        $categoryName = trim($categoryName);
+        if ($categoryName == "" || mb_strlen($categoryName) > 100 || !$this->getCategoryDetail($categoryId))
+        {
+            return false;
+        }
         try
         {
-            $categoryName = trim((string) $categoryName);
-
-            if (!$this->isValidName($categoryName) || !$this->categoryModel->getCategoryDetail($categoryId))
+            if ($this->categoryModel->findCategoryName($categoryName, $categoryId))
             {
                 return false;
             }
-
             return $this->categoryModel->putCategory($categoryId, $categoryName);
         }
         catch (mysqli_sql_exception $e)
@@ -62,16 +68,14 @@ class DanhMucController
         }
     }
 
-    // Xóa danh mục khi không còn sản phẩm
     public function xuLyXoaDanhMuc($categoryId)
     {
         try
         {
-            if (count($this->productModel->getProductByCategory($categoryId)) > 0)
+            if ($this->productModel->getProductByCategory($categoryId))
             {
                 return false;
             }
-
             return $this->categoryModel->deleteCategory($categoryId);
         }
         catch (mysqli_sql_exception $e)
@@ -81,4 +85,3 @@ class DanhMucController
         }
     }
 }
-?>

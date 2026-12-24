@@ -56,16 +56,10 @@ class TaiKhoanController
             return "Email không hợp lệ.";
         }
 
-        // Kiểm tra mật khẩu
-        if (!preg_match('/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^a-zA-Z0-9\s])\S{8,20}$/D', $password))
-        {
-            return "Mật khẩu phải từ 8 đến 20 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.";
-        }
-
         // Kiểm tra số điện thoại
-        if (!preg_match('/^0[0-9]{9}$/D', $phone))
+        if (!preg_match('/^[0-9]{9,11}$/D', $phone))
         {
-            return "Số điện thoại không hợp lệ.";
+            return "Số điện thoại phải có từ 9 đến 11 chữ số.";
         }
 
         // Kiểm tra ngày sinh
@@ -139,7 +133,7 @@ class TaiKhoanController
     {
         try
         {
-            return $this->customer->getCustomer($accountId);
+            return $this->customer->getCustomerByAccountId($accountId);
         }
 
         catch (mysqli_sql_exception $e)
@@ -149,5 +143,52 @@ class TaiKhoanController
             return false;
         }
     }
+
+    public function xuLyCapNhatThongTin($firstName, $lastName, $birthDate, $email, $phone, $address)
+    {
+        if (($_SESSION['role'] ?? '') != 'KHACHHANG' || !isset($_SESSION['accountId']))
+        {
+            return "Bạn không có quyền cập nhật thông tin khách hàng.";
+        }
+        if (trim($firstName) == "" || trim($lastName) == "" || trim($address) == "" ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^[0-9]{9,11}$/D', $phone) ||
+            $birthDate == "" || $birthDate > date('Y-m-d'))
+        {
+            return "Thông tin không hợp lệ.";
+        }
+        try
+        {
+            $customer = $this->customer->getCustomerByAccountId($_SESSION['accountId']);
+            if (!$customer) return "Không tìm thấy khách hàng.";
+            $result = $this->customer->putCustomer($customer['customerId'], $firstName, $lastName, $birthDate, $email, $phone, $address);
+            if ($result)
+            {
+                $_SESSION['name'] = $lastName . " " . $firstName;
+                $_SESSION['phone'] = $phone;
+                $_SESSION['email'] = $email;
+                $_SESSION['address'] = $address;
+                return true;
+            }
+            return "Cập nhật thất bại.";
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            error_log($e->getMessage());
+            return "Không thể cập nhật thông tin.";
+        }
+    }
+    public function doiMatKhau($id, $old, $new, $confirm)
+    {
+        $info = $this->account->getAccountById($id);
+        $account = $info ? $this->account->getAccount($info['username']) : null;
+        if (!$account || !$account['status'] || !password_verify($old, $account['password']))
+        {
+            return 'Mật khẩu hiện tại không đúng.';
+        }
+        if ($new !== $confirm || strlen($new) < 8)
+        {
+            return 'Mật khẩu mới phải có ít nhất 8 ký tự và khớp xác nhận.';
+        }
+        return $this->account->updatePassword($id, password_hash($new, PASSWORD_DEFAULT)) ? true : 'Không thể đổi mật khẩu.';
+    }
 }
-?>

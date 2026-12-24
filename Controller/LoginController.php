@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../Model/Account.php';
 require_once __DIR__ . '/../Model/Customer.php';
 require_once __DIR__ . '/../Model/Employee.php';
+require_once __DIR__ . '/GioHangController.php';
 
 class LoginController
 {
@@ -54,7 +55,7 @@ class LoginController
             // Khách hàng
             if ($role == "KHACHHANG")
             {
-                $profile = $this->customer->getCustomer($accountId);
+                $profile = $this->customer->getCustomerByAccountId($accountId);
 
                 if (!$profile)
                 {
@@ -65,7 +66,7 @@ class LoginController
             // Nhân viên
             elseif ($role == "NHANVIEN")
             {
-                $profile = $this->employee->getEmployee($accountId);
+                $profile = $this->employee->getEmployeeByAccountId($accountId);
 
                 if (!$profile)
                 {
@@ -120,7 +121,10 @@ class LoginController
         session_regenerate_id(true);
 
         // Xóa dữ liệu phiên đăng nhập cũ
+        $guestCart = $_SESSION['guestCart'] ?? [];
+        $checkoutReturn = $_SESSION['checkoutReturn'] ?? false;
         $_SESSION = [];
+        $_SESSION['checkoutReturn'] = $checkoutReturn;
 
         // Lưu thông tin tài khoản
         $_SESSION['accountId'] = $accountId;
@@ -152,6 +156,18 @@ class LoginController
             $_SESSION['name'] = "Admin";
         }
 
+        if ($role == 'KHACHHANG') {
+            $_SESSION['phone'] = $profile['phone'] ?? '';
+            $_SESSION['email'] = $profile['email'] ?? '';
+            $_SESSION['address'] = $profile['address'] ?? '';
+            $cart = new GioHangController();
+            foreach ($guestCart as $id => $quantity) {
+                $result = $cart->addToCart($id, $quantity);
+                if ($result !== true) $_SESSION['cartError'] = 'Một số sản phẩm khách chưa được chuyển vào giỏ: ' . $result;
+            }
+        } else {
+            $_SESSION['guestCart'] = $guestCart;
+        }
         // Lưu ảnh đại diện
         if (!empty($profile['avatar']))
         {
@@ -159,7 +175,7 @@ class LoginController
         }
         else
         {
-            $_SESSION['avatar'] = "Public/icons/user.svg";
+            $_SESSION['avatar'] = "Public/images/icons/user.svg";
         }
     }
 
