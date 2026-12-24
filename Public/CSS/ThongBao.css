@@ -1,0 +1,6 @@
+.tb-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px; }
+.tb-box { background:white; color:#222; border-radius:12px; padding:24px; width:320px; max-width:100%; text-align:center; font:15px Arial,sans-serif; box-shadow:0 8px 30px #0003; }
+.tb-icon { font-size:42px; font-weight:bold; }
+.tb-box h3 { margin:12px 0; }
+.tb-actions { display:flex; gap:10px; margin-top:20px; }
+.tb-actions button { flex:1; padding:10px; border:0; border-radius:6px; cursor:pointer; font-weight:bold; }
