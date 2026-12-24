@@ -5,59 +5,42 @@ require_once __DIR__ . '/../Controller/HoaDonController.php';
 class QuanLyHoaDonUI
 {
     private $hoaDonController;
+    private $orderId;
 
     public function __construct()
     {
         $this->hoaDonController = new HoaDonController();
     }
 
-    // Chọn chức năng tra cứu đơn hàng
     public function selectTraCuuDonHang()
     {
-        header("Location: QuanLyHoaDon.php");
-        exit();
+        return $this->hoaDonController->showListOrder();
     }
 
-    // Tra cứu đơn hàng
     public function traCuuDonHang($orderId)
     {
-        $orders = $this->hoaDonController->searchOrder($orderId);
-
-        return $orders;
+        return $this->hoaDonController->searchOrder($orderId);
     }
 
-    // Chọn đơn hàng
     public function selectDonHang($orderId)
     {
-        $order = $this->hoaDonController->viewHoaDonDetail($orderId);
-
-        return $order;
+        return $this->hoaDonController->viewPaymentInfo($orderId);
     }
 
-    // Chọn đơn hàng để xem thông tin thanh toán
-    public function selectOrder($orderId)
+    public function selectCapNhatThanhToan($orderId)
     {
-        $payment = $this->hoaDonController->viewPaymentInfo($orderId);
-
-        return $payment;
+        $this->orderId = $orderId;
+        return $this->selectDonHang($orderId);
     }
 
-    // Xác nhận cập nhật trạng thái thanh toán
-    public function xacNhanCapNhat($orderId, $paymentStatus)
+    public function xacNhanCapNhat($paymentStatus)
     {
-        $result = $this->hoaDonController->updatePaymentStatus(
-            $orderId,
-            $paymentStatus
-        );
-
-        return $result;
+        return $this->hoaDonController->xuLyCapNhatThanhToan($this->orderId, $paymentStatus);
     }
 
-    // Chọn xem chi tiết hóa đơn
     public function selectHoaDon($orderId)
     {
-        $orderDetail = $this->hoaDonController->viewHoaDonDetail($orderId);
-
-        return $orderDetail;
+        return $this->hoaDonController->viewHoaDonDetail($orderId);
     }
+
 }
