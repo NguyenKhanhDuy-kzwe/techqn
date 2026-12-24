@@ -21,3 +21,128 @@ body { margin: 0; font-family: Arial,sans-serif; background:#f8f5f7; color:#2420
 .profile-actions form { margin:0; }
 .profile-actions .profile-btn { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; height:40px; font: bold 14px Arial,sans-serif; text-decoration:none; }
 .profile-actions .profile-btn:hover { filter:brightness(.9); }
+/* ===== POPUP ĐỔI MẬT KHẨU ===== */
+.pw-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 6, 14, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.pw-modal-overlay.show {
+    display: flex;
+    animation: pwFadeIn 0.2s ease;
+}
+.pw-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #181421;
+    border: 1px solid rgba(255, 45, 120, 0.35);
+    border-radius: 18px;
+    padding: 30px 26px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 45, 120, 0.14);
+    color: #f3f4f6;
+}
+.pw-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+.pw-close-btn:hover { color: #fff; }
+.pw-header { text-align: center; margin-bottom: 20px; }
+.pw-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ff4d8d;
+    background: rgba(255, 77, 141, 0.14);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.pw-header h2 { font-size: 22px; font-weight: 700; color: #fff; margin: 0 0 6px; }
+.pw-header p { font-size: 13.5px; color: #a1a1aa; margin: 0; }
+.pw-error-box {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: #fda4af;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+}
+.pw-group { margin-bottom: 16px; }
+.pw-group label { display: block; font-size: 13px; font-weight: 500; color: #e4e4e7; margin-bottom: 6px; }
+.pw-input-wrap { position: relative; }
+.pw-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 54px 11px 14px;
+    background: #100d17;
+    border: 1px solid #352f44;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pw-group input::placeholder { color: #6b7280; }
+.pw-group input:focus {
+    border-color: #ff2d78;
+    box-shadow: 0 0 0 3px rgba(255, 45, 120, 0.18);
+}
+.pw-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+.pw-toggle:hover { color: #fff; }
+.pw-submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff2d78 0%, #e11d48 100%);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 45, 120, 0.3);
+}
+.pw-submit-btn:hover { opacity: 0.95; }
+.pw-cancel-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: transparent;
+    color: #d4d4d8;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.pw-cancel-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+@keyframes pwFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
