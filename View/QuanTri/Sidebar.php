@@ -12,6 +12,7 @@
     <div class="qt-sidebar-bottom">
         <a href="<?= qEscape($base . 'Index.php') ?>">Xem cửa hàng</a>
         <form method="POST" data-confirm="Bạn có muốn đăng xuất không?" action="<?= qEscape($base . 'View/DangXuat.php') ?>">
+            
             <button type="submit">Đăng xuất</button>
         </form>
     </div>
