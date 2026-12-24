@@ -5,53 +5,52 @@ require_once __DIR__ . '/../Controller/SanPhamController.php';
 class QuanLySanPhamUI
 {
     private $sanPhamController;
+    private $productId;
 
     public function __construct()
     {
         $this->sanPhamController = new SanPhamController();
     }
 
-    // Thêm sản phẩm
+    public function getAllProducts()
+    {
+        return $this->sanPhamController->getAllProducts();
+    }
+
+    public function getCategories()
+    {
+        return $this->sanPhamController->getCategories();
+    }
+
+    public function selectThemSanPham()
+    {
+        return [];
+    }
+
     public function themSanPham($productData, $specData)
     {
-        if ($this->sanPhamController->xuLyThemSanPham($productData, $specData))
-        {
-            echo "Thêm sản phẩm thành công";
-        }
-        else
-        {
-            echo "Thêm không thành công";
-        }
+        return $this->sanPhamController->xuLyThemSanPham($productData, $specData);
     }
 
-    // Xác nhận cập nhật sản phẩm
+    public function selectProduct($productId)
+    {
+        $this->productId = $productId;
+        return $this->sanPhamController->hienThiProductDetail($productId);
+    }
+
     public function xacNhanCapNhat($productData, $specData)
     {
-        $productId = trim((string) ($_POST['id'] ?? ''));
-
-        if ($this->sanPhamController->xuLyCapNhatSanPham($productId, $productData, $specData))
-        {
-            echo "Cập nhật thành công";
-        }
-        else
-        {
-            echo "Cập nhật thất bại";
-        }
+        return $this->sanPhamController->xuLyCapNhatSanPham($this->productId, $productData, $specData);
     }
 
-    // Xác nhận xóa sản phẩm
-    public function confirmxoa()
+    public function selectXoaSanPham($productId)
     {
-        $productId = trim((string) ($_POST['id'] ?? ''));
-
-        if ($this->sanPhamController->xuLyXoaPham($productId))
-        {
-            echo "Xóa sản phẩm thành công";
-        }
-        else
-        {
-            echo "Không thể xóa sản phẩm";
-        }
+        return $this->selectProduct($productId);
     }
+
+    public function confirmXoa()
+    {
+        return $this->sanPhamController->xuLyXoaSanPham($this->productId);
+    }
+
 }
-?>

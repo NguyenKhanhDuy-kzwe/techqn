@@ -24,6 +24,21 @@ class ChiTietSanPhamUI
         return $this->sanPhamController->hienThiProductDetail($productId);
     }
 
+    // Mua ngay chỉ chuyển tới bước nhập thông tin nhận hàng.
+    public function selectMuaNgay($productId, $quantity)
+    {
+        $quantity = filter_var($quantity, FILTER_VALIDATE_INT);
+        if (!is_string($productId) || trim($productId) === '' || $quantity < 1)
+        {
+            return "Mã sản phẩm hoặc số lượng không hợp lệ.";
+        }
+
+        $url = "DatHang.php?productId=" . rawurlencode($productId)
+             . "&quantity=" . $quantity;
+        header("Location: " . $url);
+        exit();
+    }
+
     // Thêm sản phẩm vào giỏ hàng
     public function selectAddToCart($productId, $quantity)
     {

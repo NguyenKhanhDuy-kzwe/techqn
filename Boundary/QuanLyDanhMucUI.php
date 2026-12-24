@@ -5,53 +5,47 @@ require_once __DIR__ . '/../Controller/DanhMucController.php';
 class QuanLyDanhMucUI
 {
     private $danhMucController;
+    private $categoryId;
 
     public function __construct()
     {
         $this->danhMucController = new DanhMucController();
     }
 
-    // Thêm danh mục
+    public function getCategories()
+    {
+        return $this->danhMucController->getCategories();
+    }
+
+    public function selectThemDanhMuc()
+    {
+        return [];
+    }
+
     public function themDanhMuc($categoryName)
     {
-        if ($this->danhMucController->xuLyThemDanhMuc($categoryName))
-        {
-            echo "Thêm danh mục thành công";
-        }
-        else
-        {
-            echo "Thêm danh mục thất bại";
-        }
+        return $this->danhMucController->xuLyThemDanhMuc($categoryName);
     }
 
-    // Xác nhận chỉnh sửa danh mục
+    public function selectCategory($categoryId)
+    {
+        $this->categoryId = $categoryId;
+        return $this->danhMucController->getCategoryDetail($categoryId);
+    }
+
     public function xacNhanChinhSua($categoryName)
     {
-        $categoryId = (int) ($_POST['id'] ?? 0);
-
-        if ($this->danhMucController->xuLyCapNhatDanhMuc($categoryId, $categoryName))
-        {
-            echo "Cập nhật thành công";
-        }
-        else
-        {
-            echo "Cập nhật thất bại";
-        }
+        return $this->danhMucController->xuLyCapNhatDanhMuc($this->categoryId, $categoryName);
     }
 
-    // Xác nhận xóa danh mục
+    public function selectXoaDanhMuc($categoryId)
+    {
+        return $this->selectCategory($categoryId);
+    }
+
     public function confirmXoa()
     {
-        $categoryId = (int) ($_POST['id'] ?? 0);
-
-        if ($this->danhMucController->xuLyXoaDanhMuc($categoryId))
-        {
-            echo "Xóa danh mục thành công";
-        }
-        else
-        {
-            echo "Không đủ điều kiện xóa danh mục";
-        }
+        return $this->danhMucController->xuLyXoaDanhMuc($this->categoryId);
     }
+
 }
-?>
