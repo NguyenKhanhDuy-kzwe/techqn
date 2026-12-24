@@ -1,0 +1,1 @@
+document.addEventListener('submit',e=>{if(e.target.matches('.confirm-logout')&&!confirm('Bạn có muốn đăng xuất?'))e.preventDefault();if(e.submitter?.value==='deleteReview'&&!confirm('Bạn có muốn xóa đánh giá?'))e.preventDefault();});

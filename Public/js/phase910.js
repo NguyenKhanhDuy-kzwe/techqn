@@ -1,0 +1,1 @@
+const type=document.getElementById('specType');function sync(){document.querySelectorAll('[data-spec]').forEach(f=>{f.hidden=f.dataset.spec!==type.value;f.disabled=f.hidden;});}if(type){type.addEventListener('change',sync);sync();}document.querySelectorAll('[data-confirm]').forEach(b=>b.addEventListener('click',e=>{if(!confirm(b.dataset.confirm))e.preventDefault();}));
